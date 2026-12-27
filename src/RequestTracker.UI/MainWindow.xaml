@@ -1,0 +1,51 @@
+<Window x:Class="RequestTracker.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Система учёта заявок" Height="650" Width="1050">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,10">
+            <TextBlock Text="Тема:"/>
+            <TextBox x:Name="TitleBox" Margin="0,0,0,5"/>
+
+            <TextBlock Text="Описание:"/>
+            <TextBox x:Name="DescriptionBox" Margin="0,0,0,5" Height="60"
+                     AcceptsReturn="True" TextWrapping="Wrap"/>
+
+            <TextBlock Text="Автор:"/>
+            <TextBox x:Name="AuthorBox" Margin="0,0,0,5"/>
+
+            <StackPanel Orientation="Horizontal" Margin="0,5">
+                <TextBlock Text="Приоритет:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                <ComboBox x:Name="PriorityCombo" Width="120" Margin="0,0,15,0"/>
+                <TextBlock Text="Статус:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                <ComboBox x:Name="StatusCombo" Width="140"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal">
+                <Button x:Name="AddButton" Content="Добавить" Width="100" Margin="0,0,5,0" Click="AddButton_Click"/>
+                <Button x:Name="UpdateButton" Content="Изменить" Width="100" Margin="0,0,5,0" Click="UpdateButton_Click"/>
+                <Button x:Name="DeleteButton" Content="Удалить" Width="100" Margin="0,0,5,0" Click="DeleteButton_Click"/>
+                <Button x:Name="ChangeStatusButton" Content="Сменить статус" Width="130" Click="ChangeStatusButton_Click"/>
+                <Button x:Name="RefreshButton" Content="Обновить" Width="100" Margin="10,0,0,0" Click="RefreshButton_Click"/>
+            </StackPanel>
+        </StackPanel>
+
+        <DataGrid Grid.Row="1" x:Name="RequestGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                  SelectionChanged="RequestGrid_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding ShortId}" Width="80"/>
+                <DataGridTextColumn Header="Тема" Binding="{Binding Title}" Width="180"/>
+                <DataGridTextColumn Header="Автор" Binding="{Binding AuthorName}" Width="120"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="100"/>
+                <DataGridTextColumn Header="Приоритет" Binding="{Binding Priority}" Width="80"/>
+                <DataGridTextColumn Header="Создана" Binding="{Binding CreatedAt, StringFormat='dd.MM.yyyy HH:mm'}" Width="140"/>
+                <DataGridTextColumn Header="Описание" Binding="{Binding Description}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>

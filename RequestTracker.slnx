@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RequestTracker.Api/RequestTracker.Api.csproj" />
+    <Project Path="src/RequestTracker.Models/RequestTracker.Models.csproj" />
+    <Project Path="src/RequestTracker.Repositories/RequestTracker.Repositories.csproj" />
+    <Project Path="src/RequestTracker.Services/RequestTracker.Services.csproj" />
+    <Project Path="src/RequestTracker.UI/RequestTracker.UI.csproj" />
+  </Folder>
+</Solution>
